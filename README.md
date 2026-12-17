@@ -16,8 +16,10 @@
 - **Sharing.** A share dialog with QR codes and copy and social buttons. Viewers can download a self-contained HTML copy of the presentation, or review it on their own screen.
 - **Import and export.** PowerPoint, OpenDocument, Keynote, PDF, Markdown, images and StageSync files in; PowerPoint, OpenDocument, PDF, offline HTML player, StageSync backup and JSON out.
 - **Stats.** Time on each slide, session time, CSV export.
-- **Secure by default.** Edit keys are stored hashed, wrong PINs and keys are rate-limited, uploaded media is sandboxed and every screen runs under a script CSP. The presenter PIN can only toggle blackout, freeze and hold in the studio.
+- **Secure by default.** Edit keys are stored hashed, wrong PINs and keys are rate-limited, uploaded media is sandboxed and every screen runs under a script CSP. In the studio the presenter PIN can only toggle blackout, freeze and hold. It can also delete its presentation, so share it with care.
 - **Help built in.** A `/help` page with a quick start, shortcuts and FAQ.
+- **Your data.** Delete a presentation with its PIN. [Terms](https://stagesync.ohmcodes.com/terms), [privacy](https://stagesync.ohmcodes.com/privacy) and [contact](https://stagesync.ohmcodes.com/contact) pages are built in (edit `screens/` if you self-host).
+- **Community.** [Discord](https://discord.gg/EPaVUcANm2) · [Send feedback](https://github.com/ohmcodes/Node.StageSync/issues/new?template=feedback.md)
 - **Installable.** PWA, Windows desktop app (Electron), Android app (Capacitor or Trusted Web Activity).
 
 ## Screenshots

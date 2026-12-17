@@ -144,8 +144,8 @@ Body: `{ "deck": Deck }`. The whole deck is replaced and broadcast to every scre
 Response: `{ "version": 13 }`. `400` when `deck` is missing.
 
 #### `DELETE /api/decks/:token`
-Access: `crew`.
-Deletes the deck row, its live state, its media folder and its in-memory room, and clears the key cookie. Every open screen of the deck first receives `deck:deleted { token }` (its screen shows "This presentation was deleted"), then is disconnected. Its `slide_views` stats rows are kept until the `DECK_TTL_DAYS` cleanup removes them.
+Access: `crew`, or the deck PIN sent with this request (`x-pin` header or `pin` in the body). A `ss_pin_<token>` cookie alone is not enough. Errors: `403` (no PIN or wrong PIN), `429` after ten wrong PINs or keys.
+Deletes the deck row, its live state, its media folder and its in-memory room, and clears the key and PIN cookies. Every open screen of the deck first receives `deck:deleted { token }` (its screen shows "This presentation was deleted"), then is disconnected. Its `slide_views` stats rows are kept until the `DECK_TTL_DAYS` cleanup removes them.
 Response: `{ "ok": true }`.
 
 #### `GET /api/decks/:token/state`
@@ -497,6 +497,7 @@ These are HTML screens, not API calls. They are listed so the URL scheme is in o
 |---|---|---|
 | `GET /` | landing | create, import, demos and themes. Accepts `?template=<id>` to preview a shared user template |
 | `GET /help` | help | quick start, which screen am I, open a deck, shortcuts, FAQ |
+| `GET /contact`, `/terms`, `/privacy` | info pages | contact (Discord, GitHub feedback), terms of service, privacy policy |
 | `GET /:token/editor` | editor and studio | needs the edit key |
 | `GET /:token/presenter` | presenter console | needs the PIN or the edit key |
 | `GET /:token/view` | crew monitor | public |

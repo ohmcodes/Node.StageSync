@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy · StageSync</title>
+  <meta name="description" content="What StageSync stores, and how to delete it.">
+  <meta name="theme-color" content="#070a12">
+  <link rel="icon" href="/assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <script src="/public/js/theme-boot.js"></script>
+  <link rel="stylesheet" href="/public/css/theme.css">
+  <link rel="stylesheet" href="/public/css/help.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="/"><img src="/assets/icons/logo.svg" alt="">STAGESYNC</a>
+      <span class="nav-tag">Privacy policy</span>
+      <div class="grow"></div>
+      <a class="btn ghost" href="/">← Home</a>
+      <div id="theme-switcher"></div>
+    </nav>
+
+    <main class="glass card legal" data-page="privacy">
+      <h1>Privacy policy</h1>
+      <p class="muted small">Last updated 16 December 2026</p>
+      <p>StageSync has no user accounts, no advertising and no analytics trackers. This page says what the service stores and where it goes.</p>
+
+      <h2>What is stored on the server</h2>
+      <ul>
+        <li><b>Presentations</b>: titles, slides, notes, uploaded media, temp slides, live state and the PIN. The edit key is stored only as a hash.</li>
+        <li><b>Show data</b>: how long each slide was on air, and crew messages (the most recent 200 per deck).</li>
+        <li><b>Names</b> you type as your display name, shown to others on the same deck.</li>
+        <li><b>Templates</b> you save, with the name and author you give them, and <b>scripture verses</b> you type or paste, which go into a verse bank shared across the server.</li>
+      </ul>
+
+      <h2>IP addresses and logs</h2>
+      <p>Your IP address is used in memory to limit abuse (too many wrong PINs, too many requests, blocked screens). The web server or hosting provider in front of the app may also keep standard access logs.</p>
+
+      <h2>Cookies and browser storage</h2>
+      <p>Only what is needed to work: cookies that remember your edit key or PIN for a deck (up to 90 days), and browser storage for your theme, display name, shortcuts, layout preferences and recent-deck list. There are no tracking cookies. Clearing your browser data removes them.</p>
+
+      <h2>Other services</h2>
+      <ul>
+        <li>Online scripture lookups are sent by our server to bible-api.com or YouVersion (the reference or search words).</li>
+        <li>Video or web pages you embed in a slide (for example YouTube or Vimeo) load from those sites, under their privacy policies, on every screen that shows the slide.</li>
+        <li>Share buttons and the Discord, GitHub and support links take you to those sites only when you click them.</li>
+      </ul>
+      <p>We do not sell your data.</p>
+
+      <h2>Keeping and deleting</h2>
+      <p>Presentations stay until they are deleted, or removed after a long period without use if the operator has set a limit. You can delete one yourself from the <a href="/">home page</a> with its PIN (or from a device that holds its edit key). Deleting removes its slides, uploads, live state and statistics. Templates you saved and verses you added are kept separately: delete your templates from the template list, or ask us. Server backups, if any, expire on their own schedule.</p>
+
+      <h2>Questions or requests</h2>
+      <p>To ask about or remove data, <a href="/contact">contact us</a>. Do not post deck links, keys or PINs in public.</p>
+    </main>
+
+    <footer class="help-footer">
+      <span>© 2026 <a href="https://ohmcodes.com" target="_blank" rel="noopener">ohmcodes.com</a></span><span class="sep">·</span>
+      <a href="/contact">Contact us</a><span class="sep">·</span>
+      <a href="/terms">Terms of service</a><span class="sep">·</span>
+      <a href="/privacy">Privacy policy</a><span class="sep">·</span>
+      <a href="https://discord.gg/EPaVUcANm2" target="_blank" rel="noopener">Discord</a><span class="sep">·</span>
+      <a href="https://github.com/ohmcodes/Node.StageSync/issues/new?template=feedback.md" target="_blank" rel="noopener">Send feedback</a>
+    </footer>
+  </div>
+
+  <script type="module" src="/public/js/legal.js"></script>
+  <script type="module" src="/public/js/pwa-init.js"></script>
+</body>
+</html>

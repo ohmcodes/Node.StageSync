@@ -34,6 +34,8 @@ Status reflects the code at version 0.3.0. A ✅ means the feature exists and is
 - ✅ Removed and deleted screens get a clear notice (`kicked`, `deck:deleted`)
 - ✅ Viewer download switch: `settings.publicDownload` (crew can turn the download off)
 - ✅ Continue presentation card and deleting a deck from the recent list (this device only)
+- ✅ Delete a presentation with its PIN (from any device)
+- ✅ Contact, terms of service and privacy pages; Discord and GitHub feedback links
 - ✅ Site admin page `/admin` (enabled by `ADMIN_KEY`): list and delete decks, moderate community templates
 - ❌ Changing the PIN by REST (only the socket `deck:rotate` exists)
 - ✅ Deck expiry: `DECK_TTL_DAYS` deletes idle decks hourly (a deck with a screen connected is kept)

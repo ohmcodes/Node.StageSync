@@ -4,6 +4,8 @@ All notable changes to StageSync are recorded here. The format follows [Keep a C
 
 ## Unreleased
 
+- Delete a presentation with its PIN: 🗑 on a recent deck or **Delete this presentation…** under Open a deck. `DELETE /api/decks/:token` now accepts the PIN (`x-pin`) as well as the edit key.
+- New `/contact`, `/terms` and `/privacy` pages; Discord and feedback links; GitHub issue template for feedback.
 - Presenter console: 📖 Scripture picker adds passages to the Temp bin (new `temp:add` socket event for presenter + crew) and can take them on air.
 - Scripture slides from licensed YouVersion versions carry the version's copyright line, as YouVersion's licence requires.
 - Scripture: YouVersion Platform source (`YOUVERSION_APP_KEY`). Every Bible your key is licensed for (NIV, NIrV, NASB, AMP, TPT, … plus public-domain versions) appears in the version list, loads passages from YouVersion (bible-api.com stays the fallback for public-domain ones) and supports keyword search (`search-verses`, up to 25 hits). Copyright text is returned with each passage and shown in the picker. `YOUVERSION_LANGUAGES` picks the languages.

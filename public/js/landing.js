@@ -35,10 +35,12 @@ function summary(token) {
   return summaries.get(token);
 }
 
-async function deleteDeck(d) {
-  if (!(await confirmDelete(d.title))) return;
+// Without the edit key on this device (needPin) the dialog asks for the deck's PIN.
+async function deleteDeck(d, { needPin = false, pin = '' } = {}) {
+  const ok = await confirmDelete(d.title, { needPin, pin });
+  if (!ok) return;
   try {
-    await api(`/api/decks/${encodeURIComponent(d.token)}`, { method: 'DELETE' });
+    await api(`/api/decks/${encodeURIComponent(d.token)}`, { method: 'DELETE', headers: ok.pin ? { 'x-pin': ok.pin } : {} });
     forgetRecent(d.token);
     summaries.delete(d.token);
     toast(`Deleted “${d.title}”`, 'ok');
@@ -46,20 +48,30 @@ async function deleteDeck(d) {
   } catch (e) { toast(`Could not delete: ${e.message}`, 'error'); }
 }
 
-function confirmDelete(title) {
+// Resolves to null (cancelled) or { pin } ('' when no PIN is asked for).
+function confirmDelete(title, { needPin, pin }) {
   return new Promise((resolve) => {
     const back = document.createElement('div');
     back.className = 'modal-backdrop';
     back.innerHTML = `<div class="modal glass confirm" role="dialog" aria-modal="true"><h2>Delete this presentation?</h2>
       <p class="confirm-title"></p><p class="muted">Every slide, upload, temp slide and statistic is removed for good, and every open screen (editor, presenter, live) is disconnected. This cannot be undone.</p>
+      ${needPin ? '<input data-pin inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6-digit PIN" aria-label="Presentation PIN">' : ''}
       <div class="confirm-actions"><button class="btn" type="button" data-a="no">Cancel</button><button class="btn danger" type="button" data-a="yes">Delete for good</button></div></div>`;
     back.querySelector('.confirm-title').textContent = title;
-    const done = (v) => { back.remove(); document.removeEventListener('keydown', onKey, true); resolve(v); };
-    const onKey = (e) => { if (e.key === 'Escape') done(false); };
+    const field = back.querySelector('[data-pin]');
+    if (field) field.value = pin;
+    const done = (yes) => {
+      const value = field ? field.value.replace(/\D/g, '') : '';
+      if (yes && field && value.length !== 6) { toast('Enter the 6-digit PIN.', 'error'); field.focus(); return; }
+      back.remove(); 
+      document.removeEventListener('keydown', onKey, true);
+      resolve(yes ? { pin: value } : null);
+    };
+    const onKey = (e) => { if (e.key === 'Escape') done(false); else if (e.key === 'Enter' && e.target === field) done(true); };
     back.addEventListener('click', (e) => { if (e.target === back) { done(false); return; } const a = e.target.closest('[data-a]')?.dataset.a; if (a) done(a === 'yes'); });
     document.addEventListener('keydown', onKey, true);
     document.body.append(back);
-    back.querySelector('[data-a="no"]').focus();
+    (field || back.querySelector('[data-a="no"]')).focus();
   });
 }
 
@@ -116,17 +128,19 @@ function drawRecent() {
     a.href = deckLinks(d.token).editor;
     a.innerHTML = `<span class="t">${esc(d.title)}</span><code class="muted">${esc(d.token)}</code><span class="when" title="${esc(new Date(d.at || Date.now()).toLocaleString())}">${ago(d.at || Date.now())}</span>`;
     const del = document.createElement('button');
-    del.type = 'button'; del.className = 'btn icon ghost del hidden'; del.title = 'Delete this presentation for good'; del.textContent = '🗑';
-    del.onclick = () => deleteDeck(d);
+    del.type = 'button'; del.className = 'btn icon ghost del'; del.title = 'Delete this presentation for good'; del.textContent = '🗑';
+    // Asks for the PIN unless this device holds the edit key (summary.access === 'crew').
+    del.onclick = async () => {
+      const s = await summary(d.token);
+      deleteDeck(d, { needPin: s?.access !== 'crew' });
+    };
     const rm = document.createElement('button');
     rm.type = 'button'; rm.className = 'btn icon ghost'; rm.title = 'Forget (remove from this list only)'; rm.textContent = '✕';
     rm.onclick = () => { forgetRecent(d.token); drawRecent(); };
     row.append(a, del, rm);
     box.append(row);
-    // Delete is offered only where this device holds the edit key (summary.access === 'crew').
     summary(d.token).then((s) => {
-      if (s === null) { row.classList.add('gone'); a.title = 'This deck no longer exists'; return; }
-      if (s?.access === 'crew') del.classList.remove('hidden');
+      if (s === null) { row.classList.add('gone'); a.title = 'This deck no longer exists'; del.remove(); }
     });
   }
 }
@@ -365,4 +379,13 @@ function openDeck(role) {
   location.href = `/${encodeURIComponent(token)}/${role}${pin ? `?pin=${pin}` : ''}`;
 }
 $$('[data-open]').forEach((b) => b.addEventListener('click', () => openDeck(b.dataset.open)));
+$('#delete-open').addEventListener('click', async () => {
+  const token = parseDeckToken(openToken.value);
+  if (!token) { toast('Paste a StageSync link or the deck code of the presentation to delete.', 'error'); openToken.focus(); return; }
+  summaries.delete(token); // always ask the server again
+  const s = await summary(token);
+  if (s === null) { toast('That presentation does not exist.', 'error'); return; }
+  if (s.error) { toast('Could not reach that presentation. Try again in a few minutes.', 'error'); return; }
+  deleteDeck({ token, title: s.title }, { needPin: s.access !== 'crew', pin: openPin.value.trim() });
+});
 $('#open-form').addEventListener('submit', (e) => { e.preventDefault(); openDeck('presenter'); });

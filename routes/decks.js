@@ -3,7 +3,7 @@ import { Router } from 'express';
 import QRCode from 'qrcode';
 import { config } from '../libs/config.js';
 import { deckParam, requireAccess, keyCookie, pinCookie } from '../libs/auth.js';
-import { createDeck, getDeck, getMeta, saveDeck } from '../functions/deckStore.js';
+import { checkPin, createDeck, getDeck, getMeta, saveDeck } from '../functions/deckStore.js';
 import { notifyDeckChanged, publicDeck, snapshotFor, stateFor } from '../functions/roomHub.js';
 import { removeDeck } from '../functions/admin.js';
 import { limitCreate } from '../libs/ratelimit.js';
@@ -46,11 +46,16 @@ router.put('/api/decks/:token', deckParam, requireAccess('crew'), (req, res) => 
   res.json({ version });
 });
 
-// Owner delete (edit key). removeDeck unloads the live room, deletes the deck, its live state, stats and
+// Delete with the edit key, or with the PIN sent in the request (x-pin header / body). A remembered PIN
+// cookie alone is not enough, so deleting is always a deliberate act. Wrong PINs count towards the lockout
+// (deckParam). removeDeck unloads the live room, deletes the deck, its live state, stats and
 // media, and kicks every open screen of the deck (they show "Deck not found" on rejoin).
-router.delete('/api/decks/:token', deckParam, requireAccess('crew'), (req, res) => {
+router.delete('/api/decks/:token', deckParam, (req, res) => {
+  const pin = req.get('x-pin') || req.body?.pin;
+  if (req.access !== 'crew' && !checkPin(req.token, pin)) return res.status(403).json({ error: pin ? 'Wrong PIN' : 'Enter the PIN to delete this presentation' });
   removeDeck(req.token);
   res.clearCookie(keyCookie(req.token));
+  res.clearCookie(pinCookie(req.token));
   res.json({ ok: true });
 });
 

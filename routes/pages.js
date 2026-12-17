@@ -1,5 +1,6 @@
 // HTML screens. The client reads the token from location.pathname, so pages are plain static files.
 //   /                      landing (create / import / templates)
+//   /contact /terms /privacy   static info pages
 //   /admin                 site admin (only when ADMIN_KEY is set)
 //   /help                  help / tutorial (static; "help" is never a valid token: tokens are 6-32 chars)
 //   /:token/editor         back-crew studio + slide editor (edit key)
@@ -46,6 +47,8 @@ function sendPage(res, name, status = 200) {
 router.get('/', (req, res) => sendPage(res, 'landing'));
 // Registered before the /:token routes, so /help is never looked up as a deck.
 router.get('/help', (req, res) => sendPage(res, 'help'));
+// Contact, terms and privacy (static, same rule as /help).
+for (const name of ['contact', 'terms', 'privacy']) router.get(`/${name}`, (req, res) => sendPage(res, name));
 // Admin page: only when ADMIN_KEY is set (otherwise a plain 404, the feature stays invisible). The page
 // itself is static; the API (routes/admin.js) checks the key. "admin" is never a token (tokens are 6-32 chars).
 router.get('/admin', (req, res) => (adminEnabled() ? sendPage(res, 'admin') : sendPage(res, 'notfound', 404)));

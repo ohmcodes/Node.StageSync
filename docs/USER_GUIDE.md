@@ -19,13 +19,15 @@ This guide walks through each part in the order you normally use it.
 
 Creating decks is limited to 30 an hour from one address by default. Wait and try again if you see *Too many new decks from this address*.
 
-> **Keep the editor link private.** The editor link has the edit key. The presenter link has the PIN. The live link has neither, and it is safe to put on a public screen.
+> **Keep the editor link private.** The editor link has the edit key. The presenter link has the PIN. The live link has neither, and it is safe to put on a public screen. Anyone with the PIN can also delete the presentation.
 
 **Continue presentation.** When you have worked on a deck on this device, the home page shows a **Continue presentation** card for the most recent one. It has a thumbnail of its first slide and buttons for the **Editor**, the **Studio**, the **Presenter** console and the **Live** output. Every editor and presenter visit updates it.
 
 **Recent decks.** The home page lists the decks you opened on this device. To rejoin a deck as presenter, enter its code and PIN in the **Join as presenter** box.
 
-**Deleting a deck.** The 🗑 button appears on a recent deck when this device holds its edit key. Deleting removes the deck, its media and its live state for good, and every open screen shows "This presentation was deleted". This cannot be undone.
+**Deleting a presentation.** Press 🗑 on a recent deck, or enter the deck code under **Open a deck** and press **🗑 Delete this presentation…**. A device that holds the edit key only asks you to confirm. Any other device also asks for the 6-digit **PIN**. Deleting removes the deck, its media and its live state for good, and every open screen shows "This presentation was deleted". This cannot be undone. Templates you saved from the deck are kept.
+
+**Contact, terms and privacy.** The footer of the home and help pages links to **Contact us**, **Terms of service**, **Privacy policy**, the [Discord](https://discord.gg/EPaVUcANm2) and **Send feedback** (a GitHub issue).
 
 ---
 
@@ -427,7 +429,7 @@ Open **File > Export** in the editor.
 **Share** opens a window with:
 - **Live output**. The projector link. Public: anyone with it can watch, but cannot control the show.
 - **Crew monitor**. Shows the preview. Add `?follow=program` to the link to follow the on-air slide instead. Use it on a laptop next to the studio.
-- **Presenter console**. Share it only with the presenter. Tick **include PIN** to put the PIN in the link, so the presenter does not have to type it. Anyone with that link can move the show.
+- **Presenter console**. Share it only with the presenter. Tick **include PIN** to put the PIN in the link, so the presenter does not have to type it. Anyone with that link can move the show, or delete the presentation.
 - **The PIN**, with a copy button.
 
 Each link has a QR code for phones. Use **Copy link**, the device's share sheet, or one of the buttons for WhatsApp, Telegram, Messenger, X, Facebook, LinkedIn, Email or SMS. The editor link is never shown in the Share window. Keep it to yourself.

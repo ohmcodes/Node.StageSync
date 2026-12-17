@@ -166,3 +166,21 @@ test('deck model normalizes notesMode, stepNotes, element hidden and name', () =
   assert.deepEqual(t.stepNotes, ['a', '', '3']);
   assert.equal(normalizeSlide({ stepNotes: ['', ' '] }).stepNotes, null);
 });
+
+test('the PIN deletes a deck only when sent with the request; static info pages load', async () => {
+  const d = (await request(base).post('/api/decks').send({ title: 'Pin delete' })).body;
+  const url = `/api/decks/${d.token}`;
+  const wrong = d.pin === '000000' ? '111111' : '000000';
+  assert.equal((await request(base).delete(url).set('cookie', `ss_pin_${d.token}=${d.pin}`)).status, 403, 'a remembered PIN cookie is not enough');
+  assert.equal((await request(base).delete(url).set('x-pin', wrong)).status, 403);
+  assert.equal((await request(base).get(`${url}/summary`)).status, 200);
+  assert.equal((await request(base).delete(url).set('x-pin', d.pin)).status, 200);
+  assert.equal((await request(base).get(`${url}/summary`)).status, 404);
+
+  const e = (await request(base).post('/api/decks').send({})).body;
+  const bad = e.pin === '000000' ? '111111' : '000000';
+  for (let i = 0; i < AUTH_MAX_FAILS; i++) await request(base).delete(`/api/decks/${e.token}`).set('x-pin', bad);
+  assert.equal((await request(base).delete(`/api/decks/${e.token}`).set('x-pin', e.pin)).status, 429, 'guessing locks out');
+
+  for (const page of ['contact', 'terms', 'privacy']) assert.equal((await request(base).get(`/${page}`)).status, 200);
+});
